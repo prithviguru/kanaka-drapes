@@ -78,8 +78,24 @@ function StructuredData() {
     name: site.name,
     description: `Professional bridal saree draping serving the ${site.contact.serviceArea}.`,
     url: site.url,
-    email: site.contact.email,
+    ...(site.contact.email ? { email: site.contact.email } : {}),
     ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
+    // Opening hours help Google show an "Open now" indicator on local results.
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "10:00",
+        closes: "19:00",
+      },
+    ],
     ...(site.contact.instagram
       ? { sameAs: [`https://instagram.com/${site.contact.instagram}`] }
       : {}),

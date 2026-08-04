@@ -23,10 +23,28 @@ export const site = {
   url: "https://www.kanakadrapes.com",
 
   contact: {
-    // TODO: the live /contact page has the real email — copy it across exactly.
-    email: "hello@kanakadrapes.com",
-    phone: "(510) 862-0586", // ✅ from the live /terms page
+    /**
+     * ⚠️  Kanaka publishes NO email address. The live contact page lists only
+     * phone, service area, and hours — enquiries come in by phone, WhatsApp,
+     * text, or her Google Form.
+     *
+     * This is deliberately left null. The contact form still reaches her
+     * inbox: the destination is set privately via the INQUIRY_TO environment
+     * variable on the host, so she gets email enquiries without publishing an
+     * address for scrapers to harvest.
+     *
+     * Only set this if she actually wants an address shown publicly.
+     */
+    email: null as string | null,
+    phone: "(510) 862-0586", // ✅ verbatim
+    phoneNote: "WhatsApp and text messages welcome", // ✅ verbatim
     instagram: "kanakadrapes", // ✅ instagram.com/kanakadrapes
+    // ✅ verbatim: "Monday - Saturday: 10AM - 7PM", "Sunday: By appointment only"
+    hours: [
+      { days: "Monday – Saturday", time: "10AM – 7PM" },
+      { days: "Sunday", time: "By appointment only" },
+    ],
+    responseTime: "I will respond to your inquiry within 24 hours", // ✅ verbatim
     // ✅ The live site references "my Fremont location" for sari drop-off.
     baseCity: "Fremont",
     serviceArea: "San Francisco Bay Area",
@@ -45,15 +63,13 @@ export const site = {
   },
 
   /**
-   * The live site's header and footer both have a "Book Now" button that opens
-   * an external booking tool in a new tab. The destination lives inside the
-   * compiled JavaScript, so it could not be recovered.
+   * ✅ Kanaka's Google Form. Every "Book Now" / "Book Service" button on the
+   * live site opens this in a new tab.
    *
-   * TODO: paste the real booking URL here (Calendly, Square, etc.).
-   * While this is null, "Book Now" buttons are hidden and the contact form is
-   * used instead — no dead buttons.
+   * If this is ever set to null, those buttons fall back to the contact page
+   * rather than going nowhere.
    */
-  bookingUrl: null as string | null,
+  bookingUrl: "https://forms.gle/cQEFgWRaWMWsDRhT7" as string | null,
 
   hero: {
     // ✅ verbatim
@@ -120,6 +136,19 @@ export const site = {
     heading: "Experience the Beauty of Tradition",
     body: "At Kanaka Drapes, I blend traditional techniques with modern styles to create the perfect drape for your special occasion. Your sari will be draped elegantly and stay secure throughout your event, with each fold and pleat placed with care.",
     cta: "Book a Consultation",
+  },
+
+  contactPage: {
+    // ✅ verbatim
+    heading: "Book Your",
+    headingAccent: "Draping Session",
+    intro:
+      "Reach out to schedule your appointment or learn more about my sari draping service.",
+    formCardTitle: "Book a consultation",
+    formCardBody:
+      "Fill out my consultation form to get started with your sari draping journey.",
+    formCta: "Complete Consultation Form",
+    infoCardTitle: "Contact Information",
   },
 
   servicesPage: {

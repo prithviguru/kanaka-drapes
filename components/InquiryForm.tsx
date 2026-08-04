@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "./Button";
 import { site } from "@/content/site";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "sent" | "unavailable" | "error";
 
 const services = site.services.map((s) => s.name);
 
@@ -39,12 +39,12 @@ export function InquiryForm() {
       }
 
       // Email delivery is not configured yet (or the provider failed).
-      // Rather than losing the enquiry, hand it to the visitor's mail client
-      // with everything already filled in.
+      // Kanaka publishes no email address, so there is no mailto to fall back
+      // to — send the visitor to her Google Form or phone instead, and keep
+      // what they typed on screen so nothing is retyped from scratch.
       const body = await response.json().catch(() => ({}));
       if (response.status === 501 || body?.fallback) {
-        window.location.href = buildMailto(data);
-        setStatus("sent");
+        setStatus("unavailable");
         return;
       }
 
@@ -54,7 +54,7 @@ export function InquiryForm() {
       setError(
         err instanceof Error
           ? err.message
-          : "Something went wrong. Please email us directly.",
+          : "Something went wrong. Please get in touch directly.",
       );
     }
   }
@@ -73,6 +73,49 @@ export function InquiryForm() {
           className="mt-6 text-sm text-maroon underline underline-offset-4"
         >
           Send another enquiry
+        </button>
+      </div>
+    );
+  }
+
+  // Email delivery is not switched on yet. Route people to the channels
+  // Kanaka actually monitors rather than dropping the enquiry.
+  if (status === "unavailable") {
+    return (
+      <div className="rounded-card border border-gold/40 bg-gold/5 p-8 text-center">
+        <p className="font-display text-2xl text-maroon">
+          Let&rsquo;s get you booked
+        </p>
+        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
+          The quickest way to reach Kanaka right now is her consultation form or
+          a quick call or text.
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          {site.bookingUrl && (
+            <a
+              href={site.bookingUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-maroon px-6 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-maroon-deep"
+            >
+              Consultation form
+            </a>
+          )}
+          {site.contact.phone && (
+            <a
+              href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}
+              className="rounded-full border border-maroon/25 px-6 py-2.5 text-sm font-medium text-maroon transition-colors hover:bg-maroon/5"
+            >
+              {site.contact.phone}
+            </a>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="mt-6 text-sm text-maroon underline underline-offset-4"
+        >
+          Back to the form
         </button>
       </div>
     );
@@ -206,14 +249,19 @@ export function InquiryForm() {
 
       {status === "error" && error && (
         <p role="alert" className="text-sm text-rose">
-          {error} You can also email{" "}
-          <a
-            href={`mailto:${site.contact.email}`}
-            className="underline underline-offset-2"
-          >
-            {site.contact.email}
-          </a>
-          .
+          {error}{" "}
+          {site.contact.phone && (
+            <>
+              You can also call or text{" "}
+              <a
+                href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}
+                className="underline underline-offset-2"
+              >
+                {site.contact.phone}
+              </a>
+              .
+            </>
+          )}
         </p>
       )}
 
@@ -235,22 +283,4 @@ function Required() {
       *
     </span>
   );
-}
-
-function buildMailto(data: Record<string, string>) {
-  const lines = [
-    `Name: ${data.name ?? ""}`,
-    `Email: ${data.email ?? ""}`,
-    `Phone: ${data.phone || "—"}`,
-    `Event date: ${data.eventDate ?? ""}`,
-    `Service: ${data.service ?? ""}`,
-    `People: ${data.people || "—"}`,
-    `Location: ${data.location || "—"}`,
-    "",
-    data.message || "",
-  ].join("\n");
-
-  return `mailto:${site.contact.email}?subject=${encodeURIComponent(
-    `Draping enquiry — ${data.eventDate ?? ""}`,
-  )}&body=${encodeURIComponent(lines)}`;
 }

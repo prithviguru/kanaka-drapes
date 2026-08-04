@@ -70,14 +70,16 @@ export function Footer() {
               Get in touch
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm text-muted">
-              <li>
-                <a
-                  href={`mailto:${site.contact.email}`}
-                  className="transition-colors hover:text-maroon"
-                >
-                  {site.contact.email}
-                </a>
-              </li>
+              {site.contact.email && (
+                <li>
+                  <a
+                    href={`mailto:${site.contact.email}`}
+                    className="transition-colors hover:text-maroon"
+                  >
+                    {site.contact.email}
+                  </a>
+                </li>
+              )}
               {site.contact.phone && (
                 <li>
                   <a

@@ -64,10 +64,12 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.INQUIRY_TO ?? site.contact.email;
+  // Kanaka publishes no email address, so the destination must come from the
+  // environment. It is never exposed to the browser.
+  const to = process.env.INQUIRY_TO;
   const from = process.env.INQUIRY_FROM;
 
-  if (!apiKey || !from) {
+  if (!apiKey || !from || !to) {
     // Not configured yet — tell the client to fall back to mailto.
     return NextResponse.json({ fallback: true }, { status: 501 });
   }
