@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/content/site";
+import { BookNowButton } from "./Button";
 import { Container } from "./Container";
 
 export function Header() {
@@ -26,12 +27,15 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-maroon/10 bg-cream/90 backdrop-blur-sm">
       <Container>
-        <div className="flex h-18 items-center justify-between py-4">
-          <Link
-            href="/"
-            className="font-display text-xl leading-none tracking-wide text-maroon sm:text-2xl"
-          >
-            {site.name}
+        <div className="flex h-20 items-center justify-between">
+          <Link href="/" className="flex items-center gap-2.5">
+            {/*
+              The live site uses /kanakadrapeslogo.jpeg. Export it from Replit
+              into public/ and swap this wordmark for it.
+            */}
+            <span className="font-display text-xl tracking-wide text-maroon sm:text-2xl">
+              {site.name}
+            </span>
           </Link>
 
           <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
@@ -50,12 +54,7 @@ export function Header() {
                 </Link>
               );
             })}
-            <Link
-              href="/contact"
-              className="rounded-full bg-maroon px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-maroon-deep"
-            >
-              Check your date
-            </Link>
+            <BookNowButton className="!px-5 !py-2.5" />
           </nav>
 
           <button
@@ -109,12 +108,7 @@ export function Header() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href="/contact"
-                className="mt-4 mb-2 rounded-full bg-maroon px-5 py-3 text-center text-sm font-medium text-cream"
-              >
-                Check your date
-              </Link>
+              <BookNowButton className="mt-4 mb-2" />
             </nav>
           </Container>
         </div>

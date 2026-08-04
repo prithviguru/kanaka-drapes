@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/services", "/gallery", "/about", "/contact"];
+  const routes = ["", "/services", "/terms", "/contact"];
   const lastModified = new Date();
 
   return routes.map((route) => ({

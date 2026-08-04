@@ -19,7 +19,7 @@ export default function ContactPage() {
           <SectionHeading
             eyebrow="Contact"
             title="Check your date"
-            intro="Send your date, venue, and how many people need draping. You'll usually hear back within a day or two with availability and a quote."
+            intro="Send me your date, venue, and how many people need draping, and I'll come back with availability and a quote."
           />
 
           <dl className="mt-10 space-y-6">

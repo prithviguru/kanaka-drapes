@@ -11,15 +11,45 @@ export function Footer() {
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <p className="font-display text-2xl text-maroon">{site.name}</p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted">
-              {site.tagline}. On-location draping for brides, bridal parties,
-              and families.
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
+              Elegant and traditional sari draping service for weddings,
+              ceremonies, and special occasions with authentic Indian style.
             </p>
+            {/*
+              The old footer also showed Facebook and YouTube icons, but both
+              pointed at "#" — dead links that went nowhere. Only real profiles
+              are linked here. Add the others back once they exist.
+            */}
+            {site.contact.instagram && (
+              <a
+                href={`https://www.instagram.com/${site.contact.instagram}/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 text-sm text-maroon transition-colors hover:text-maroon-deep"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                @{site.contact.instagram}
+              </a>
+            )}
           </div>
 
           <div>
             <h2 className="text-xs font-semibold tracking-[0.15em] text-maroon uppercase">
-              Explore
+              Quick Links
             </h2>
             <ul className="mt-4 space-y-2.5">
               {nav.map((item) => (
@@ -58,19 +88,18 @@ export function Footer() {
                   </a>
                 </li>
               )}
-              {site.contact.instagram && (
-                <li>
-                  <a
-                    href={`https://instagram.com/${site.contact.instagram}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-maroon"
-                  >
-                    @{site.contact.instagram}
-                  </a>
-                </li>
-              )}
-              <li className="pt-1">{site.contact.serviceArea}</li>
+              <li className="pt-1">
+                Based in {site.contact.baseCity} — serving the{" "}
+                {site.contact.serviceArea}
+              </li>
+              <li>
+                <Link
+                  href="/terms"
+                  className="transition-colors hover:text-maroon"
+                >
+                  Terms of Service
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

@@ -1,149 +1,110 @@
-import Link from "next/link";
-import { ButtonLink } from "@/components/Button";
+import Image from "next/image";
+import { BookNowButton, ButtonLink } from "@/components/Button";
 import { Container } from "@/components/Container";
-import { Section, SectionHeading } from "@/components/Section";
 import { GalleryGrid } from "@/components/GalleryGrid";
+import { Section, SectionHeading } from "@/components/Section";
 import { site } from "@/content/site";
 
 export default function HomePage() {
-  const featured = site.gallery.slice(0, 6);
-  const hasTestimonials = site.testimonials.length > 0;
-
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_-10%,rgba(184,135,74,0.16),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-20%,rgba(184,135,74,0.18),transparent_60%)]"
         />
-        <Container>
-          <div className="relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.18em] text-gold uppercase">
-                {site.contact.serviceArea}
-              </p>
-              <h1 className="mt-5 text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
-                {site.hero.heading}
-              </h1>
-              <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-                {site.hero.subheading}
-              </p>
-              <div className="mt-10 flex flex-wrap gap-3">
-                <ButtonLink href={site.hero.primaryCta.href}>
-                  {site.hero.primaryCta.label}
-                </ButtonLink>
-                <ButtonLink
-                  href={site.hero.secondaryCta.href}
-                  variant="secondary"
-                >
-                  {site.hero.secondaryCta.label}
-                </ButtonLink>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <HeroImage />
+        <Container size="narrow">
+          <div className="relative py-20 text-center sm:py-28">
+            <h1 className="text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
+              <span className="block">{site.hero.heading}</span>
+              <span className="mt-2 block text-gold">
+                {site.hero.headingAccent}
+              </span>
+            </h1>
+            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-muted">
+              {site.hero.subheading}
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <ButtonLink href={site.hero.primaryCta.href}>
+                {site.hero.primaryCta.label}
+              </ButtonLink>
+              <ButtonLink
+                href={site.hero.secondaryCta.href}
+                variant="secondary"
+              >
+                {site.hero.secondaryCta.label}
+              </ButtonLink>
             </div>
           </div>
         </Container>
       </section>
 
-      {/* Highlights */}
-      <Section tone="deep">
-        <div className="grid gap-10 sm:grid-cols-3 sm:gap-8">
-          {site.highlights.map((item) => (
-            <div key={item.title}>
-              <h2 className="text-xl">{item.title}</h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                {item.body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Services */}
-      <Section>
-        <SectionHeading
-          eyebrow="What we do"
-          title="Draping for every part of the day"
-          intro="From the bridal drape itself to the whole party getting ready alongside you."
-        />
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          {site.services.map((service) => (
-            <Link
-              key={service.slug}
-              href="/services"
-              className={`group rounded-card border p-8 transition-colors ${
-                service.featured
-                  ? "border-gold/40 bg-gold/5 hover:border-gold/70"
-                  : "border-maroon/10 hover:border-maroon/25"
-              }`}
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-2xl">{service.name}</h3>
-                <span className="shrink-0 text-xs tracking-wide text-muted">
-                  {service.duration}
-                </span>
-              </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                {service.description}
-              </p>
-              <span className="mt-6 inline-block text-sm text-maroon transition-transform group-hover:translate-x-0.5">
-                Learn more →
-              </span>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      {/* Portfolio preview */}
+      {/* Meet Kanaka */}
       <Section tone="deep">
         <SectionHeading
-          eyebrow="Portfolio"
-          title="Recent work"
-          intro="A selection of recent brides, bridal parties, and events."
+          eyebrow="About"
+          title={site.about.heading}
+          intro={site.about.intro}
           align="center"
         />
-        <div className="mt-14">
-          <GalleryGrid images={featured} />
-        </div>
-        {featured.length > 0 && (
-          <div className="mt-12 text-center">
-            <ButtonLink href="/gallery" variant="secondary">
-              View full portfolio
-            </ButtonLink>
+        <div className="mt-14 grid items-center gap-10 md:grid-cols-2 md:gap-14">
+          <PortraitFrame />
+          <div>
+            <h3 className="text-2xl">{site.about.subheading}</h3>
+            {site.about.body.map((paragraph, i) => (
+              <p key={i} className="mt-4 leading-relaxed text-muted">
+                {paragraph}
+              </p>
+            ))}
           </div>
-        )}
+        </div>
       </Section>
 
-      {/* Testimonials */}
-      {hasTestimonials && (
-        <Section>
+      {/* How It Works */}
+      <Section>
+        <SectionHeading
+          eyebrow="Process"
+          title={site.howItWorks.heading}
+          intro={site.howItWorks.intro}
+          align="center"
+        />
+        <ol className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {site.howItWorks.steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="rounded-card border border-maroon/10 p-7"
+            >
+              <span
+                aria-hidden="true"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-maroon font-display text-lg text-cream"
+              >
+                {index + 1}
+              </span>
+              <h3 className="mt-5 text-lg">{step.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {step.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/*
+        Portfolio strip. The previous site had no portfolio at all — the biggest
+        gap for a business people choose by eye. This disappears entirely while
+        `gallery` in content/site.ts is empty, so it costs nothing until there
+        are photographs to show.
+      */}
+      {site.gallery.length > 0 && (
+        <Section tone="deep">
           <SectionHeading
-            eyebrow="Kind words"
-            title="From brides and their families"
+            eyebrow="Portfolio"
+            title="Recent work"
             align="center"
           />
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
-            {site.testimonials.map((t, i) => (
-              <figure
-                key={i}
-                className="flex flex-col rounded-card border border-maroon/10 p-7"
-              >
-                <span aria-hidden="true" className="font-display text-4xl leading-none text-gold/50">
-                  “
-                </span>
-                <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-ink/85">
-                  {t.quote}
-                </blockquote>
-                <figcaption className="mt-6 border-t border-maroon/10 pt-4 text-xs text-muted">
-                  <span className="font-medium text-maroon">{t.author}</span>
-                  {t.event && <span> · {t.event}</span>}
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mt-14">
+            <GalleryGrid images={site.gallery} />
           </div>
         </Section>
       )}
@@ -152,22 +113,16 @@ export default function HomePage() {
       <Section tone="maroon">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl text-cream sm:text-4xl">
-            Tell us about your day
+            {site.closing.heading}
           </h2>
           <p className="mt-6 leading-relaxed text-cream/75">
-            Send your date, venue, and how many people need draping. You&rsquo;ll
-            hear back with availability and pricing.
+            {site.closing.body}
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <ButtonLink href="/contact" variant="gold">
-              Check your date
+            <BookNowButton label={site.closing.cta} variant="gold" />
+            <ButtonLink href="/contact" variant="onDark">
+              Contact me
             </ButtonLink>
-            <a
-              href={`mailto:${site.contact.email}`}
-              className="inline-flex items-center rounded-full border border-cream/30 px-7 py-3 text-sm font-medium text-cream transition-colors hover:bg-cream/10"
-            >
-              Email directly
-            </a>
           </div>
         </div>
       </Section>
@@ -176,32 +131,41 @@ export default function HomePage() {
 }
 
 /**
- * Placeholder hero visual. Replace with a real photograph as soon as one is
- * available — drop the file in `public/` and swap this for a next/image.
+ * Kanaka's portrait. The live site uses /images/kanaka_photo.jpg — once that
+ * file is exported from Replit into public/images/, this renders it. Until
+ * then it shows a labelled placeholder rather than a broken image.
  */
-function HeroImage() {
-  const hasHero = site.gallery.length > 0;
-
-  if (hasHero) {
-    // eslint-disable-next-line @next/next/no-img-element
-    return (
-      <img
-        src={site.gallery[0].src}
-        alt={site.gallery[0].alt}
-        className="aspect-4/5 w-full rounded-card object-cover"
-      />
-    );
-  }
+function PortraitFrame() {
+  const hasPhoto = false; // flip to true once public/images/kanaka_photo.jpg exists
 
   return (
-    <div className="flex aspect-4/5 w-full items-center justify-center rounded-card border border-gold/25 bg-gradient-to-br from-gold/10 via-cream-deep to-maroon/10">
-      <div className="px-8 text-center">
-        <p className="font-display text-2xl text-maroon/70">Photograph here</p>
-        <p className="mt-2 text-xs leading-relaxed text-muted">
-          Add images to <code className="text-maroon/70">public/gallery/</code> and
-          list them in <code className="text-maroon/70">content/site.ts</code>
-        </p>
-      </div>
+    <div className="relative">
+      <div
+        aria-hidden="true"
+        className="absolute -top-3 -left-3 h-full w-full rounded-card bg-gradient-to-br from-maroon to-gold"
+      />
+      {hasPhoto ? (
+        <Image
+          src={site.about.photo}
+          alt="Kanaka, professional sari draper"
+          width={800}
+          height={1000}
+          className="relative aspect-4/5 w-full rounded-card object-cover"
+        />
+      ) : (
+        <div className="relative flex aspect-4/5 w-full items-center justify-center rounded-card border border-gold/25 bg-cream">
+          <div className="px-8 text-center">
+            <p className="font-display text-2xl text-maroon/70">
+              Kanaka&rsquo;s photo
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-muted">
+              Export <code className="text-maroon/70">kanaka_photo.jpg</code>{" "}
+              from Replit into{" "}
+              <code className="text-maroon/70">public/images/</code>
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
