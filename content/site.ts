@@ -23,9 +23,9 @@ export const site = {
   url: "https://www.kanakadrapes.com",
 
   contact: {
-    // TODO: the live /contact page has these — copy them across exactly.
+    // TODO: the live /contact page has the real email — copy it across exactly.
     email: "hello@kanakadrapes.com",
-    phone: null as string | null,
+    phone: "(510) 862-0586", // ✅ from the live /terms page
     instagram: "kanakadrapes", // ✅ instagram.com/kanakadrapes
     // ✅ The live site references "my Fremont location" for sari drop-off.
     baseCity: "Fremont",
@@ -101,8 +101,16 @@ export const site = {
         body: "I'll take measurements and arrange for sari drop-off at my Fremont location or pickup for an additional $50 fee.",
       },
       {
+        // ⚠️ The live version of this step ended with "A $50 travel fee applies
+        // for the Bay Area." That sentence is dropped here because it directly
+        // contradicts Terms §9 ("Services within Bay Area city limits are
+        // included in the package price") and the Services FAQ. The travel
+        // terms are stated once, on the Services and Terms pages, so the site
+        // no longer contradicts itself about money.
+        // TODO: once Kanaka confirms which is correct, restore a single
+        // consistent statement across all three pages.
         title: "Draping Day",
-        body: "On your event day, I'll arrive at the agreed location to provide the draping services. A $50 travel fee applies for the Bay Area.",
+        body: "On your event day, I'll arrive at the agreed location to provide the draping services.",
       },
     ],
   },
@@ -200,19 +208,109 @@ export const site = {
   ],
 
   /**
-   * ✅ Fees confirmed from the live "How It Works" section.
+   * ⚠️  UNRESOLVED CONTRADICTION — NEEDS KANAKA'S DECISION.
+   *
+   * The live site states the Bay Area travel fee three different ways:
+   *
+   *   Home / "How It Works":  "A $50 travel fee applies for the Bay Area."
+   *   Services / FAQ:         "at-home services within city limits. There may
+   *                            be a travel fee for locations further away."
+   *   Terms / §9 Travel:      "Services within Bay Area city limits are
+   *                            included in the package price."
+   *
+   * Two of the three say Bay Area travel is included; only the home page says
+   * a flat $50. The Terms page is followed here because it is the most formal
+   * statement, is the most recently updated (March 2025), and is the document
+   * a client would rely on in a dispute.
+   *
+   * TODO: confirm with Kanaka which is correct, then make all three agree.
    */
   fees: [
     { label: "Deposit to secure your date", value: "50% of the total" },
     { label: "Sari pickup (instead of drop-off in Fremont)", value: "$50" },
-    { label: "Travel within the Bay Area", value: "$50" },
+    { label: "Travel within Bay Area city limits", value: "Included" },
+    { label: "Additional rescheduling (after the first)", value: "$25" },
   ],
 
   /**
-   * TODO: copy the real terms across from the live /terms page.
-   * Each entry becomes a section on the Terms page.
+   * ✅ The full terms, verbatim from the live /terms page.
    */
-  terms: [] as Array<{ heading: string; body: string[] }>,
+  termsMeta: {
+    heading: "Terms and Conditions",
+    intro: "Clear and transparent terms for my sari draping services.",
+    agreementTitle: "Service Agreement",
+    lastUpdated: "Last updated March 2025",
+    // ✅ verbatim closing note
+    footnote:
+      "For the complete terms and conditions, please contact me at (510) 862-0586. This summary is provided for informational purposes only and does not constitute a legally binding agreement.",
+  },
+
+  terms: [
+    {
+      heading: "Service Description",
+      body: [
+        "I provide professional sari draping services as outlined in your selected package. My services include traditional and modern draping styles for various occasions as specified in your booking.",
+      ],
+    },
+    {
+      heading: "Booking and Payment",
+      body: [
+        "I request a 50% deposit to lock dates for your draping. The remaining balance is due on the day of service before draping begins. I accept cash, digital payments, and bank transfers. Bookings are only confirmed after receipt of the deposit.",
+      ],
+    },
+    {
+      heading: "Cancellation Policy",
+      body: [
+        "Cancellations made after deposit payment will incur a 10% charge. Please provide as much advance notice as possible for any cancellations.",
+      ],
+    },
+    {
+      heading: "Rescheduling",
+      body: [
+        "Rescheduling requests must be made at least 72 hours before the scheduled service. One rescheduling is permitted at no extra cost, subject to my availability. Additional rescheduling requests may incur a fee of $25.",
+      ],
+    },
+    {
+      heading: "Client Responsibilities",
+      body: [
+        "The customer must provide the sari(s) and required accessories (e.g., blouse, petticoat (preferably shapewear) in a clean and ironed condition, hip belt, oddiyanam etc.",
+        "Saris for pre pleating and ironing have to be dropped off at least 2 weeks in advance (date to be agreed). Any delays in providing necessary items may affect the scheduled service.",
+        "Clients should be ready with their makeup and hair done before the scheduled draping time unless hair styling services have also been booked.",
+      ],
+    },
+    {
+      heading: "Time Management",
+      body: [
+        "I will arrive at the scheduled time. Delays caused by the client may result in reduced service time to maintain my schedule for subsequent appointments. Each draping session is allocated a specific duration as per the booked package.",
+      ],
+    },
+    {
+      heading: "Liability & Refund Policy",
+      body: [
+        "I am not responsible for any damage to the fabric. No refunds will be issued once services have been rendered.",
+        "Any specific and particular styling/draping requirements should be addressed at least 24 hours prior for possible adjustments.",
+      ],
+    },
+    {
+      heading: "Confidentiality & Photography",
+      body: [
+        "Photos/videos taken for marketing purposes will only be shared with customer consent. Photos and videos to be used for social media and marketing purposes.",
+        "Customer details will remain confidential and not be shared with third parties.",
+      ],
+    },
+    {
+      heading: "Travel Policy",
+      body: [
+        "Services within Bay Area city limits are included in the package price. For locations outside my usual service area, additional travel charges may apply. For destination events, travel and accommodation must be arranged and covered by the client.",
+      ],
+    },
+    {
+      heading: "Customer Satisfaction",
+      body: [
+        "Your satisfaction is my priority. If you are not satisfied with the draping, please inform me immediately so I can make adjustments. Complaints made after the event cannot be addressed with remedial service.",
+      ],
+    },
+  ] as Array<{ heading: string; body: string[] }>,
 
   /**
    * The live site has no portfolio at all — which is the single biggest gap

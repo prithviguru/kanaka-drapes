@@ -1,81 +1,72 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
-import { Section, SectionHeading } from "@/components/Section";
+import { Container } from "@/components/Container";
+import { Section } from "@/components/Section";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Terms",
+  title: "Terms and Conditions",
   description:
-    "Booking terms for Kanaka Drapes sari draping services — deposits, travel, and sari drop-off.",
+    "Booking terms for Kanaka Drapes sari draping services — deposits, cancellation, rescheduling, travel, and client responsibilities.",
   alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
   return (
     <>
-      <Section size="narrow">
-        <SectionHeading
-          eyebrow="Terms"
-          title="Booking terms"
-          intro="The practical details of booking a draping session."
-        />
+      <section>
+        <Container size="narrow">
+          <div className="py-16 text-center sm:py-20">
+            <h1 className="text-3xl sm:text-4xl">
+              {site.termsMeta.heading}
+            </h1>
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-muted">
+              {site.termsMeta.intro}
+            </p>
+          </div>
+        </Container>
+      </section>
 
-        {/* Confirmed from the live site's "How It Works" section. */}
-        <div className="mt-12">
-          <h2 className="text-2xl">Deposits & fees</h2>
-          <dl className="mt-6 divide-y divide-maroon/10 border-y border-maroon/10">
-            {site.fees.map((fee) => (
-              <div
-                key={fee.label}
-                className="flex flex-wrap items-baseline justify-between gap-4 py-4"
-              >
-                <dt className="text-sm text-muted">{fee.label}</dt>
-                <dd className="font-display text-lg text-maroon">
-                  {fee.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 text-sm leading-relaxed text-muted">
-            A 50% deposit secures your date, reserving me exclusively for your
-            event. Sari drop-off at my {site.contact.baseCity} location is
-            included; pickup from you is available for an additional fee.
-          </p>
+      <Section className="!pt-0" size="narrow">
+        <div className="overflow-hidden rounded-card border border-maroon/10">
+          <div className="border-b border-maroon/10 bg-cream-deep px-6 py-5 sm:px-8">
+            <h2 className="text-lg">{site.termsMeta.agreementTitle}</h2>
+            <p className="mt-1 text-sm text-muted">
+              {site.termsMeta.lastUpdated}
+            </p>
+          </div>
+
+          <div className="px-6 py-8 sm:px-8">
+            <ol className="space-y-10">
+              {site.terms.map((section, index) => (
+                <li key={section.heading}>
+                  <h3 className="flex gap-3 text-lg text-maroon">
+                    <span aria-hidden="true" className="text-gold">
+                      {index + 1}.
+                    </span>
+                    {section.heading}
+                  </h3>
+                  <div className="mt-3 space-y-3 pl-7">
+                    {section.body.map((paragraph, i) => (
+                      <p key={i} className="text-sm leading-relaxed text-ink/85">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <p className="mt-10 rounded-card border border-gold/20 bg-gold/5 p-5 text-sm leading-relaxed text-muted">
+              {site.termsMeta.footnote}
+            </p>
+          </div>
         </div>
 
-        {/*
-          The full terms live on the old site's /terms page. Once copied into
-          the `terms` array in content/site.ts, they render here.
-        */}
-        {site.terms.length > 0 ? (
-          <div className="mt-14 space-y-10">
-            {site.terms.map((section) => (
-              <div key={section.heading}>
-                <h2 className="text-2xl">{section.heading}</h2>
-                {section.body.map((paragraph, i) => (
-                  <p key={i} className="mt-4 leading-relaxed text-muted">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="mt-14 rounded-card border border-dashed border-gold/40 bg-gold/5 px-6 py-10 text-center">
-            <p className="font-display text-xl text-maroon">
-              Full terms coming across
-            </p>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-              The complete cancellation and rescheduling terms are being copied
-              over from the previous site. In the meantime, get in touch with
-              any questions.
-            </p>
-          </div>
-        )}
-
-        <div className="mt-12">
-          <ButtonLink href="/contact" variant="secondary">
-            Ask a question
+        <div className="mt-12 flex flex-wrap gap-3">
+          <ButtonLink href="/contact">Ask a question</ButtonLink>
+          <ButtonLink href="/services" variant="secondary">
+            View services
           </ButtonLink>
         </div>
       </Section>
