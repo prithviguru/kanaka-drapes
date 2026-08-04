@@ -1,83 +1,126 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BookNowButton, ButtonLink } from "@/components/Button";
 import { Section, SectionHeading } from "@/components/Section";
+import { Container } from "@/components/Container";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Services & Pricing",
   description:
-    "Sari draping services and pricing for weddings, ceremonies, and special occasions across the San Francisco Bay Area.",
+    "Sari draping services and pricing — bridal draping, non-bridal draping, 9-yard Madisar draping, and pre-pleating. Serving the San Francisco Bay Area.",
   alternates: { canonical: "/services" },
 };
 
-export default function ServicesPage() {
-  // A service is only worth rendering once it has real content behind it.
-  const ready = site.services.filter(
-    (service) => service.price || service.includes.length > 0,
-  );
+/**
+ * Structured data for the price list, so search results can show the services
+ * and their prices directly.
+ */
+function ServiceSchema() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "Sari draping services",
+    itemListElement: site.services.map((service, index) => ({
+      "@type": "Offer",
+      position: index + 1,
+      name: service.name,
+      description: service.description,
+      price: service.price.replace(/[^\d.]/g, ""),
+      priceCurrency: "USD",
+    })),
+  };
 
   return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+export default function ServicesPage() {
+  return (
     <>
-      <Section>
-        <SectionHeading
-          eyebrow="Services"
-          title="Services & Pricing"
-          intro="Every drape is customized to your outfit, your comfort, and the requirements of your event."
-          align="center"
-        />
-      </Section>
+      <ServiceSchema />
 
-      <Section className="!pt-0">
-        {ready.length > 0 ? (
-          <div className="grid gap-6 lg:grid-cols-2">
-            {ready.map((service) => (
-              <article
-                key={service.slug}
-                className={`flex flex-col rounded-card border p-8 ${
-                  service.featured
-                    ? "border-gold/40 bg-gold/5"
-                    : "border-maroon/10"
-                }`}
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h2 className="text-2xl">{service.name}</h2>
-                  {service.duration && (
-                    <span className="text-xs tracking-wide text-muted">
-                      {service.duration}
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-4 text-sm leading-relaxed text-muted">
-                  {service.description}
-                </p>
-
-                {service.includes.length > 0 && (
-                  <ul className="mt-6 flex-1 space-y-2.5">
-                    {service.includes.map((item) => (
-                      <li key={item} className="flex gap-3 text-sm text-ink/85">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <p className="mt-7 border-t border-maroon/10 pt-5 font-display text-xl text-maroon">
-                  {service.price ?? "Contact for pricing"}
-                </p>
-              </article>
-            ))}
+      <section>
+        <Container>
+          <div className="py-16 text-center sm:py-20">
+            <h1 className="text-4xl sm:text-5xl">
+              <span className="block">{site.servicesPage.heading}</span>
+              <span className="mt-1 block text-gold">
+                {site.servicesPage.headingAccent}
+              </span>
+            </h1>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+              {site.servicesPage.intro}
+            </p>
           </div>
-        ) : (
-          <PricingPending />
-        )}
+        </Container>
+      </section>
+
+      {/* Price list */}
+      <Section className="!pt-0" size="wide">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {site.services.map((service) => (
+            <article
+              key={service.slug}
+              className={`relative flex flex-col rounded-card border p-7 ${
+                service.featured
+                  ? "border-gold bg-gold/5 shadow-sm"
+                  : "border-maroon/10"
+              }`}
+            >
+              {service.featured && (
+                <span className="absolute -top-3 left-7 rounded-full bg-maroon px-3 py-1 text-[0.65rem] font-semibold tracking-[0.12em] text-cream uppercase">
+                  Most Popular
+                </span>
+              )}
+
+              <h2 className="text-xl">{service.name}</h2>
+
+              <p className="mt-4 font-display text-4xl text-gold">
+                {service.price}
+              </p>
+
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                {service.description}
+              </p>
+
+              <ul className="mt-6 flex-1 space-y-3 border-t border-maroon/10 pt-6">
+                {service.includes.map((item) => (
+                  <li key={item} className="flex gap-2.5 text-sm text-ink/85">
+                    <CheckIcon />
+                    <span className="leading-relaxed">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-7">
+                <BookNowButton
+                  label={service.cta}
+                  variant={service.featured ? "primary" : "secondary"}
+                  className="w-full"
+                />
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <p className="mt-12 text-center text-base text-muted">
+          {site.servicesPage.customNote}{" "}
+          <Link
+            href="/contact"
+            className="font-medium text-maroon underline underline-offset-4"
+          >
+            {site.servicesPage.customNoteLink}
+          </Link>{" "}
+          {site.servicesPage.customNoteRest}
+        </p>
       </Section>
 
-      {/* Fees — these are confirmed from the live site's "How It Works". */}
+      {/* Deposits and fees — confirmed from the live "How It Works" section. */}
       <Section tone="deep" size="narrow">
         <SectionHeading
           eyebrow="Good to know"
@@ -95,14 +138,33 @@ export default function ServicesPage() {
             </div>
           ))}
         </dl>
-        <p className="mt-6 text-sm leading-relaxed text-muted">
-          Sari drop-off at {site.contact.baseCity} is included. Pickup from you
-          is available for an additional fee.
-        </p>
+      </Section>
+
+      {/* FAQ */}
+      <Section size="narrow">
+        <SectionHeading eyebrow="Questions" title="Frequently Asked Questions" />
+        <div className="mt-10 divide-y divide-maroon/10 border-y border-maroon/10">
+          {site.faq.map((item) => (
+            <details key={item.q} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base text-maroon marker:content-none">
+                {item.q}
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 text-gold transition-transform duration-200 group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 pr-8 text-sm leading-relaxed text-muted">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
       </Section>
 
       {/* Service area */}
-      <Section>
+      <Section tone="deep">
         <SectionHeading
           eyebrow="Where"
           title={`Based in ${site.contact.baseCity}, serving the Bay Area`}
@@ -121,8 +183,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl text-cream sm:text-4xl">Ready to book?</h2>
           <p className="mt-6 leading-relaxed text-cream/75">
-            Send your date and I&rsquo;ll come back with availability and a
-            quote.
+            Send me your date and I&rsquo;ll come back with availability.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
             <BookNowButton label="Book Now" variant="gold" />
@@ -136,24 +197,21 @@ export default function ServicesPage() {
   );
 }
 
-/**
- * The real service list and prices live on the old site's /pricing page, which
- * has not been copied across yet. Rather than invent prices, this states the
- * position honestly and routes people to the contact form.
- */
-function PricingPending() {
+function CheckIcon() {
   return (
-    <div className="rounded-card border border-dashed border-gold/40 bg-gold/5 px-6 py-14 text-center">
-      <p className="font-display text-2xl text-maroon">
-        Pricing available on request
-      </p>
-      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-        Send me your date, your event, and how many people need draping, and
-        I&rsquo;ll come back with a quote.
-      </p>
-      <div className="mt-8">
-        <ButtonLink href="/contact">Get a quote</ButtonLink>
-      </div>
-    </div>
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="mt-0.5 shrink-0 text-gold"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
   );
 }

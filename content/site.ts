@@ -114,45 +114,88 @@ export const site = {
     cta: "Book a Consultation",
   },
 
+  servicesPage: {
+    // ✅ verbatim
+    heading: "My Draping",
+    headingAccent: "Services",
+    intro: "Choose the service that fits your occasion and style needs.",
+    customNote: "Need a custom style?",
+    customNoteLink: "Contact me",
+    customNoteRest: "for personalized draping service.",
+  },
+
   /**
-   * TODO: THIS IS THE BIG REMAINING GAP.
-   *
-   * The live /pricing page holds the real service list and prices. It could not
-   * be read — only the home page was captured. Copy that page across here:
-   * every service name, what it includes, and the price.
-   *
-   * Set `price` to null for anything that should read "Contact for pricing".
+   * ✅ All four services, prices, and bullet points verbatim from the live
+   * /pricing page. Ordered as they appear there.
    */
   services: [
     {
+      slug: "pre-pleating",
+      name: "Pre-Pleating Only",
+      price: "$50",
+      description: "Basic preparation service for your sari.",
+      includes: [
+        "Professional Ironing",
+        "Includes video of how to drape pre-pleated sari",
+      ],
+      cta: "Book Service",
+      featured: false,
+    },
+    {
       slug: "bridal",
-      name: "Bridal draping",
-      price: null as string | null,
-      duration: null as string | null,
+      name: "Bridal Draping",
+      price: "$175",
       description:
-        "TODO: replace with the real description from the live /pricing page.",
-      includes: [] as string[],
-      featured: true,
+        "Complete bridal look for your special day. Includes styling of dupattas and lehngas.",
+      includes: [
+        "Pre-Pleating Included",
+        "Discounted pre-pleating & draping for bridesmaids & family members ($75 per additional sari)",
+      ],
+      cta: "Book Bridal",
+      featured: true, // labelled "Most Popular" on the live site
     },
     {
-      slug: "bridal-party",
-      name: "Bridal party & family",
-      price: null as string | null,
-      duration: null as string | null,
-      description:
-        "TODO: replace with the real description from the live /pricing page.",
-      includes: [] as string[],
+      slug: "non-bridal",
+      name: "Non-Bridal Draping",
+      price: "$150",
+      description: "Standard draping for any special occasion.",
+      includes: ["Pre-Pleating Included", "$100 as Add-on to Bridal Service"],
+      cta: "Book Draping",
       featured: false,
     },
     {
-      slug: "events",
-      name: "Events & ceremonies",
-      price: null as string | null,
-      duration: null as string | null,
-      description:
-        "TODO: replace with the real description from the live /pricing page.",
-      includes: [] as string[],
+      slug: "nine-yard",
+      name: "9-Yard Draping",
+      price: "$200",
+      description: "Traditional Madisar style draping service.",
+      includes: [
+        "Ironing Included",
+        "Choose from Iyer, Iyengar, & Madhwa styles",
+      ],
+      cta: "Book 9-Yard",
       featured: false,
+    },
+  ],
+
+  /**
+   * ✅ verbatim from the live /pricing page.
+   */
+  faq: [
+    {
+      q: "How early should I book your services?",
+      a: "For bridal draping, I recommend booking at least 8 weeks in advance. For other occasions, 4-6 weeks is recommended.",
+    },
+    {
+      q: "Do you provide services at home?",
+      a: "Yes, I offer at-home services within city limits. There may be a travel fee for locations further away.",
+    },
+    {
+      q: "How long does the draping stay secure?",
+      a: "My draping techniques are designed to last 6-8 hours with normal movement. I use special pins and techniques for extra security.",
+    },
+    {
+      q: "Do I need to provide my own sari?",
+      a: "Yes, you will need to provide your own sari, blouse, and inskirt.",
     },
   ],
 
