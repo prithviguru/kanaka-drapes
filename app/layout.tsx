@@ -1,0 +1,126 @@
+import type { Metadata } from "next";
+import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { site } from "@/content/site";
+import "./globals.css";
+
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const body = Jost({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — ${site.tagline}`,
+    template: `%s — ${site.name}`,
+  },
+  description:
+    "Professional saree draping for brides, bridal parties, and families across the San Francisco Bay Area. On-location draping with structured pinning that holds all day.",
+  keywords: [
+    "saree draping",
+    "bridal saree draping",
+    "saree draper Bay Area",
+    "Indian bridal draping",
+    "Kanjivaram draping",
+    "saree draping San Jose",
+    "saree draping Fremont",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: site.url,
+    siteName: site.name,
+    title: `${site.name} — ${site.tagline}`,
+    description:
+      "On-location bridal saree draping across the San Francisco Bay Area.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} — ${site.tagline}`,
+    description:
+      "On-location bridal saree draping across the San Francisco Bay Area.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+/**
+ * Structured data. This is what lets Google show the business as a local
+ * service result rather than a plain blue link.
+ */
+function StructuredData() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "HealthAndBeautyBusiness",
+    name: site.name,
+    description: `Professional bridal saree draping serving the ${site.contact.serviceArea}.`,
+    url: site.url,
+    email: site.contact.email,
+    ...(site.contact.phone ? { telephone: site.contact.phone } : {}),
+    ...(site.contact.instagram
+      ? { sameAs: [`https://instagram.com/${site.contact.instagram}`] }
+      : {}),
+    areaServed: site.contact.cities.map((city) => ({
+      "@type": "City",
+      name: city,
+    })),
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "CA",
+      addressCountry: "US",
+    },
+    makesOffer: site.services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.name,
+        description: service.description,
+      },
+    })),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      // eslint-disable-next-line react/no-danger
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body className="flex min-h-screen flex-col">
+        <StructuredData />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-plum focus:px-5 focus:py-2.5 focus:text-sm focus:text-ivory"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main" className="flex-1">
+          {children}
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

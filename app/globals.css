@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Change these to restyle the whole site at once.
+ * The palette is drawn from bridal silk: deep plum, temple gold, and ivory.
+ */
+@theme {
+  --color-ivory: #fbf7f1;
+  --color-ivory-deep: #f3ebe0;
+  --color-plum: #4a1c2f;
+  --color-plum-deep: #2e1020;
+  --color-plum-soft: #7a4359;
+  --color-gold: #b8874a;
+  --color-gold-soft: #d9b382;
+  --color-rose: #c96a6a;
+  --color-ink: #2a1f24;
+  --color-muted: #6f6169;
+
+  --font-display: var(--font-display), "Cormorant Garamond", Georgia,
+    "Times New Roman", serif;
+  --font-body: var(--font-body), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  --radius-card: 0.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-plum);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible focus for keyboard users, on every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* A small gold rule used to separate section headings. */
+  .rule-gold::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 1px;
+    margin-top: 1rem;
+    background-color: var(--color-gold);
+  }
+
+  .rule-gold-center::after {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 1px;
+    margin: 1rem auto 0;
+    background-color: var(--color-gold);
+  }
+}
