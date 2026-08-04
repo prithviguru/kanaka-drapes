@@ -9,13 +9,13 @@ export function Section({
 }: {
   children: ReactNode;
   className?: string;
-  tone?: "default" | "deep" | "plum";
+  tone?: "default" | "deep" | "maroon";
   size?: "default" | "narrow" | "wide";
 }) {
   const tones = {
     default: "",
-    deep: "bg-ivory-deep",
-    plum: "bg-plum text-ivory",
+    deep: "bg-cream-deep",
+    maroon: "bg-maroon text-cream",
   } as const;
 
   return (
@@ -52,7 +52,7 @@ export function SectionHeading({
         </p>
       )}
       <h2
-        className={`mt-3 text-3xl sm:text-4xl ${invert ? "text-ivory" : ""} ${
+        className={`mt-3 text-3xl sm:text-4xl ${invert ? "text-cream" : ""} ${
           centered ? "rule-gold-center" : "rule-gold"
         }`}
       >
@@ -61,7 +61,7 @@ export function SectionHeading({
       {intro && (
         <p
           className={`mt-6 text-base leading-relaxed ${
-            invert ? "text-ivory/75" : "text-muted"
+            invert ? "text-cream/75" : "text-muted"
           }`}
         >
           {intro}

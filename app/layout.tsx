@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -26,15 +26,20 @@ export const metadata: Metadata = {
     template: `%s — ${site.name}`,
   },
   description:
-    "Professional saree draping for brides, bridal parties, and families across the San Francisco Bay Area. On-location draping with structured pinning that holds all day.",
+    "Elegant and traditional sari draping for weddings, ceremonies, and special occasions across the San Francisco Bay Area. On-location draping with structured pinning that holds all day.",
+  // Both spellings are searched for roughly equally in the US. The previous
+  // site used "sari" throughout, so that spelling is kept in the visible
+  // branding while "saree" is covered here for search.
   keywords: [
+    "sari draping",
     "saree draping",
+    "bridal sari draping",
     "bridal saree draping",
-    "saree draper Bay Area",
+    "sari draper Bay Area",
     "Indian bridal draping",
     "Kanjivaram draping",
     "saree draping San Jose",
-    "saree draping Fremont",
+    "sari draping Fremont",
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -56,6 +61,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#7a0c1b",
 };
 
 /**
@@ -111,7 +120,7 @@ export default function RootLayout({
         <StructuredData />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-plum focus:px-5 focus:py-2.5 focus:text-sm focus:text-ivory"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-maroon focus:px-5 focus:py-2.5 focus:text-sm focus:text-cream"
         >
           Skip to content
         </a>

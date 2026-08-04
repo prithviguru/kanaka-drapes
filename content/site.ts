@@ -15,7 +15,10 @@
 
 export const site = {
   name: "Kanaka Drapes",
-  tagline: "Bridal saree draping in the San Francisco Bay Area",
+  // The previous site used the spelling "sari" throughout ("Kanaka Drapes -
+  // Traditional Sari Draping Services"), so that spelling is kept here for
+  // brand continuity. Both spellings are covered in the SEO keywords.
+  tagline: "Traditional sari draping in the San Francisco Bay Area",
   // Used for SEO, sitemap, and structured data. Update if the domain changes.
   url: "https://www.kanakadrapes.com",
 

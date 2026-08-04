@@ -30,9 +30,9 @@ export default function AboutPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="flex aspect-4/5 w-full items-center justify-center rounded-card border border-gold/25 bg-gradient-to-br from-gold/10 via-ivory-deep to-plum/10">
+            <div className="flex aspect-4/5 w-full items-center justify-center rounded-card border border-gold/25 bg-gradient-to-br from-gold/10 via-cream-deep to-maroon/10">
               <div className="px-8 text-center">
-                <p className="font-display text-2xl text-plum/70">
+                <p className="font-display text-2xl text-maroon/70">
                   Portrait here
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-muted">

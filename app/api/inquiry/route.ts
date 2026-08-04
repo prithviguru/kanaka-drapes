@@ -89,12 +89,12 @@ export async function POST(request: Request) {
   ].join("\n");
 
   const html = `
-    <h2 style="font-family:Georgia,serif;color:#4a1c2f">New draping enquiry</h2>
+    <h2 style="font-family:Georgia,serif;color:#7a0c1b">New draping enquiry</h2>
     <table style="font-family:system-ui,sans-serif;font-size:14px;border-collapse:collapse">
       ${rows
         .map(
           ([label, value]) =>
-            `<tr><td style="padding:4px 16px 4px 0;color:#6f6169">${label}</td><td style="padding:4px 0"><strong>${escapeHtml(value)}</strong></td></tr>`,
+            `<tr><td style="padding:4px 16px 4px 0;color:#7c5c60">${label}</td><td style="padding:4px 0"><strong>${escapeHtml(value)}</strong></td></tr>`,
         )
         .join("")}
     </table>

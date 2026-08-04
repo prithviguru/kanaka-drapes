@@ -47,12 +47,12 @@ export default function GalleryPage() {
         </Section>
       )}
 
-      <Section tone="plum">
+      <Section tone="maroon">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl text-ivory sm:text-4xl">
+          <h2 className="text-3xl text-cream sm:text-4xl">
             Like what you see?
           </h2>
-          <p className="mt-6 leading-relaxed text-ivory/75">
+          <p className="mt-6 leading-relaxed text-cream/75">
             Send over your date and we&rsquo;ll let you know availability.
           </p>
           <div className="mt-9">

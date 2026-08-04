@@ -30,7 +30,7 @@ export default function ServicesPage() {
               className={`flex flex-col rounded-card border p-8 ${
                 service.featured
                   ? "border-gold/40 bg-gold/5"
-                  : "border-plum/10"
+                  : "border-maroon/10"
               }`}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -53,7 +53,7 @@ export default function ServicesPage() {
                 ))}
               </ul>
 
-              <p className="mt-7 border-t border-plum/10 pt-5 font-display text-xl text-plum">
+              <p className="mt-7 border-t border-maroon/10 pt-5 font-display text-xl text-maroon">
                 {service.price === "TODO" || !service.price
                   ? "Contact for pricing"
                   : service.price}
@@ -74,7 +74,7 @@ export default function ServicesPage() {
           {site.styles.map((style) => (
             <li
               key={style}
-              className="rounded-full border border-plum/15 bg-ivory px-4 py-2 text-sm text-plum"
+              className="rounded-full border border-maroon/15 bg-cream px-4 py-2 text-sm text-maroon"
             >
               {style}
             </li>
@@ -101,10 +101,10 @@ export default function ServicesPage() {
       {/* FAQ */}
       <Section tone="deep" size="narrow">
         <SectionHeading eyebrow="Questions" title="Frequently asked" />
-        <div className="mt-10 divide-y divide-plum/10 border-y border-plum/10">
+        <div className="mt-10 divide-y divide-maroon/10 border-y border-maroon/10">
           {site.faq.map((item) => (
             <details key={item.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base text-plum marker:content-none">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base text-maroon marker:content-none">
                 {item.q}
                 <span
                   aria-hidden="true"
@@ -121,10 +121,10 @@ export default function ServicesPage() {
         </div>
       </Section>
 
-      <Section tone="plum">
+      <Section tone="maroon">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl text-ivory sm:text-4xl">Ready to book?</h2>
-          <p className="mt-6 leading-relaxed text-ivory/75">
+          <h2 className="text-3xl text-cream sm:text-4xl">Ready to book?</h2>
+          <p className="mt-6 leading-relaxed text-cream/75">
             Send your date and we&rsquo;ll come back with availability and a
             quote.
           </p>

@@ -9,9 +9,9 @@ type Status = "idle" | "sending" | "sent" | "error";
 const services = site.services.map((s) => s.name);
 
 const fieldClass =
-  "mt-2 w-full rounded-md border border-plum/20 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-gold focus:outline-none";
+  "mt-2 w-full rounded-md border border-maroon/20 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:border-gold focus:outline-none";
 
-const labelClass = "block text-sm font-medium text-plum";
+const labelClass = "block text-sm font-medium text-maroon";
 
 export function InquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -62,7 +62,7 @@ export function InquiryForm() {
   if (status === "sent") {
     return (
       <div className="rounded-card border border-gold/40 bg-gold/5 p-8 text-center">
-        <p className="font-display text-2xl text-plum">Thank you</p>
+        <p className="font-display text-2xl text-maroon">Thank you</p>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">
           Your enquiry is on its way. You&rsquo;ll usually hear back within a day
           or two with availability and pricing.
@@ -70,7 +70,7 @@ export function InquiryForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 text-sm text-plum underline underline-offset-4"
+          className="mt-6 text-sm text-maroon underline underline-offset-4"
         >
           Send another enquiry
         </button>

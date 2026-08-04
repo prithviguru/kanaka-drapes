@@ -24,13 +24,13 @@ export default function ContactPage() {
 
           <dl className="mt-10 space-y-6">
             <div>
-              <dt className="text-xs font-semibold tracking-[0.15em] text-plum uppercase">
+              <dt className="text-xs font-semibold tracking-[0.15em] text-maroon uppercase">
                 Email
               </dt>
               <dd className="mt-2">
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="text-sm text-muted transition-colors hover:text-plum"
+                  className="text-sm text-muted transition-colors hover:text-maroon"
                 >
                   {site.contact.email}
                 </a>
@@ -39,13 +39,13 @@ export default function ContactPage() {
 
             {site.contact.phone && (
               <div>
-                <dt className="text-xs font-semibold tracking-[0.15em] text-plum uppercase">
+                <dt className="text-xs font-semibold tracking-[0.15em] text-maroon uppercase">
                   Phone
                 </dt>
                 <dd className="mt-2">
                   <a
                     href={`tel:${site.contact.phone.replace(/[^\d+]/g, "")}`}
-                    className="text-sm text-muted transition-colors hover:text-plum"
+                    className="text-sm text-muted transition-colors hover:text-maroon"
                   >
                     {site.contact.phone}
                   </a>
@@ -55,7 +55,7 @@ export default function ContactPage() {
 
             {site.contact.instagram && (
               <div>
-                <dt className="text-xs font-semibold tracking-[0.15em] text-plum uppercase">
+                <dt className="text-xs font-semibold tracking-[0.15em] text-maroon uppercase">
                   Instagram
                 </dt>
                 <dd className="mt-2">
@@ -63,7 +63,7 @@ export default function ContactPage() {
                     href={`https://instagram.com/${site.contact.instagram}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-muted transition-colors hover:text-plum"
+                    className="text-sm text-muted transition-colors hover:text-maroon"
                   >
                     @{site.contact.instagram}
                   </a>
@@ -72,7 +72,7 @@ export default function ContactPage() {
             )}
 
             <div>
-              <dt className="text-xs font-semibold tracking-[0.15em] text-plum uppercase">
+              <dt className="text-xs font-semibold tracking-[0.15em] text-maroon uppercase">
                 Service area
               </dt>
               <dd className="mt-2 text-sm leading-relaxed text-muted">
@@ -84,7 +84,7 @@ export default function ContactPage() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-card border border-plum/10 bg-white/50 p-6 sm:p-9">
+          <div className="rounded-card border border-maroon/10 bg-white/50 p-6 sm:p-9">
             <InquiryForm />
           </div>
         </div>

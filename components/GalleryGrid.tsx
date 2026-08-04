@@ -11,7 +11,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
       {images.map((image) => (
         <figure
           key={image.src}
-          className="group relative overflow-hidden rounded-card bg-ivory-deep"
+          className="group relative overflow-hidden rounded-card bg-cream-deep"
         >
           <Image
             src={image.src}
@@ -22,7 +22,7 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
             className="aspect-4/5 w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
           {image.caption && (
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum-deep/80 to-transparent p-4 pt-10 text-xs text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-maroon-deep/80 to-transparent p-4 pt-10 text-xs text-cream opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               {image.caption}
             </figcaption>
           )}
@@ -40,13 +40,13 @@ export function GalleryGrid({ images }: { images: GalleryImage[] }) {
 function EmptyGallery() {
   return (
     <div className="rounded-card border border-dashed border-gold/40 bg-gold/5 px-6 py-16 text-center">
-      <p className="font-display text-2xl text-plum">Portfolio coming soon</p>
+      <p className="font-display text-2xl text-maroon">Portfolio coming soon</p>
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted">
-        Add photographs to <code className="text-plum/70">public/gallery/</code>{" "}
-        and list them in the <code className="text-plum/70">gallery</code> array
-        in <code className="text-plum/70">content/site.ts</code>. Each entry
-        needs a <code className="text-plum/70">src</code> and a short{" "}
-        <code className="text-plum/70">alt</code> description.
+        Add photographs to <code className="text-maroon/70">public/gallery/</code>{" "}
+        and list them in the <code className="text-maroon/70">gallery</code> array
+        in <code className="text-maroon/70">content/site.ts</code>. Each entry
+        needs a <code className="text-maroon/70">src</code> and a short{" "}
+        <code className="text-maroon/70">alt</code> description.
       </p>
     </div>
   );

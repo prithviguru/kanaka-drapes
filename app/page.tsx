@@ -78,7 +78,7 @@ export default function HomePage() {
               className={`group rounded-card border p-8 transition-colors ${
                 service.featured
                   ? "border-gold/40 bg-gold/5 hover:border-gold/70"
-                  : "border-plum/10 hover:border-plum/25"
+                  : "border-maroon/10 hover:border-maroon/25"
               }`}
             >
               <div className="flex items-baseline justify-between gap-4">
@@ -90,7 +90,7 @@ export default function HomePage() {
               <p className="mt-4 text-sm leading-relaxed text-muted">
                 {service.description}
               </p>
-              <span className="mt-6 inline-block text-sm text-plum transition-transform group-hover:translate-x-0.5">
+              <span className="mt-6 inline-block text-sm text-maroon transition-transform group-hover:translate-x-0.5">
                 Learn more →
               </span>
             </Link>
@@ -130,7 +130,7 @@ export default function HomePage() {
             {site.testimonials.map((t, i) => (
               <figure
                 key={i}
-                className="flex flex-col rounded-card border border-plum/10 p-7"
+                className="flex flex-col rounded-card border border-maroon/10 p-7"
               >
                 <span aria-hidden="true" className="font-display text-4xl leading-none text-gold/50">
                   “
@@ -138,8 +138,8 @@ export default function HomePage() {
                 <blockquote className="mt-2 flex-1 text-sm leading-relaxed text-ink/85">
                   {t.quote}
                 </blockquote>
-                <figcaption className="mt-6 border-t border-plum/10 pt-4 text-xs text-muted">
-                  <span className="font-medium text-plum">{t.author}</span>
+                <figcaption className="mt-6 border-t border-maroon/10 pt-4 text-xs text-muted">
+                  <span className="font-medium text-maroon">{t.author}</span>
                   {t.event && <span> · {t.event}</span>}
                 </figcaption>
               </figure>
@@ -149,12 +149,12 @@ export default function HomePage() {
       )}
 
       {/* Closing CTA */}
-      <Section tone="plum">
+      <Section tone="maroon">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl text-ivory sm:text-4xl">
+          <h2 className="text-3xl text-cream sm:text-4xl">
             Tell us about your day
           </h2>
-          <p className="mt-6 leading-relaxed text-ivory/75">
+          <p className="mt-6 leading-relaxed text-cream/75">
             Send your date, venue, and how many people need draping. You&rsquo;ll
             hear back with availability and pricing.
           </p>
@@ -164,7 +164,7 @@ export default function HomePage() {
             </ButtonLink>
             <a
               href={`mailto:${site.contact.email}`}
-              className="inline-flex items-center rounded-full border border-ivory/30 px-7 py-3 text-sm font-medium text-ivory transition-colors hover:bg-ivory/10"
+              className="inline-flex items-center rounded-full border border-cream/30 px-7 py-3 text-sm font-medium text-cream transition-colors hover:bg-cream/10"
             >
               Email directly
             </a>
@@ -194,12 +194,12 @@ function HeroImage() {
   }
 
   return (
-    <div className="flex aspect-4/5 w-full items-center justify-center rounded-card border border-gold/25 bg-gradient-to-br from-gold/10 via-ivory-deep to-plum/10">
+    <div className="flex aspect-4/5 w-full items-center justify-center rounded-card border border-gold/25 bg-gradient-to-br from-gold/10 via-cream-deep to-maroon/10">
       <div className="px-8 text-center">
-        <p className="font-display text-2xl text-plum/70">Photograph here</p>
+        <p className="font-display text-2xl text-maroon/70">Photograph here</p>
         <p className="mt-2 text-xs leading-relaxed text-muted">
-          Add images to <code className="text-plum/70">public/gallery/</code> and
-          list them in <code className="text-plum/70">content/site.ts</code>
+          Add images to <code className="text-maroon/70">public/gallery/</code> and
+          list them in <code className="text-maroon/70">content/site.ts</code>
         </p>
       </div>
     </div>

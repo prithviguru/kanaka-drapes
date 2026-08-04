@@ -24,12 +24,12 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-plum/10 bg-ivory/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-maroon/10 bg-cream/90 backdrop-blur-sm">
       <Container>
         <div className="flex h-18 items-center justify-between py-4">
           <Link
             href="/"
-            className="font-display text-xl leading-none tracking-wide text-plum sm:text-2xl"
+            className="font-display text-xl leading-none tracking-wide text-maroon sm:text-2xl"
           >
             {site.name}
           </Link>
@@ -42,8 +42,8 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`text-sm tracking-wide transition-colors hover:text-plum ${
-                    active ? "text-plum" : "text-muted"
+                  className={`text-sm tracking-wide transition-colors hover:text-maroon ${
+                    active ? "text-maroon" : "text-muted"
                   }`}
                 >
                   {item.label}
@@ -52,7 +52,7 @@ export function Header() {
             })}
             <Link
               href="/contact"
-              className="rounded-full bg-plum px-5 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-plum-deep"
+              className="rounded-full bg-maroon px-5 py-2.5 text-sm font-medium text-cream transition-colors hover:bg-maroon-deep"
             >
               Check your date
             </Link>
@@ -64,7 +64,7 @@ export function Header() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="-mr-2 p-2 text-plum md:hidden"
+            className="-mr-2 p-2 text-maroon md:hidden"
           >
             <svg
               width="24"
@@ -96,7 +96,7 @@ export function Header() {
       {open && (
         <div
           id="mobile-menu"
-          className="border-t border-plum/10 bg-ivory md:hidden"
+          className="border-t border-maroon/10 bg-cream md:hidden"
         >
           <Container>
             <nav aria-label="Mobile" className="flex flex-col py-3">
@@ -104,14 +104,14 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="border-b border-plum/5 py-3.5 text-base text-plum last:border-0"
+                  className="border-b border-maroon/5 py-3.5 text-base text-maroon last:border-0"
                 >
                   {item.label}
                 </Link>
               ))}
               <Link
                 href="/contact"
-                className="mt-4 mb-2 rounded-full bg-plum px-5 py-3 text-center text-sm font-medium text-ivory"
+                className="mt-4 mb-2 rounded-full bg-maroon px-5 py-3 text-center text-sm font-medium text-cream"
               >
                 Check your date
               </Link>
