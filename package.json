@@ -11,9 +11,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "15.5.4",
+    "next": "^15.5.22",
     "react": "19.1.1",
     "react-dom": "19.1.1"
+  },
+  "//overrides": "Next 15 bundles older sharp (0.34.x, libvips CVEs) and postcss (8.4.31, sourceMappingURL path traversal). Forcing patched versions clears both without the breaking jump to Next 16. Remove once Next 15 ships newer ones.",
+  "overrides": {
+    "sharp": "^0.35.3",
+    "postcss": "^8.5.25"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.14",
